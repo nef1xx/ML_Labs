@@ -81,8 +81,9 @@ print(pd.Series(labels_agg).value_counts().sort_index())
 # DBSCAN плотные области обьектов
 
 model_dbscan = DBSCAN(
-    eps=1.5,
-    min_samples=3
+    eps=0.09,
+    min_samples=10,
+    metric='correlation'
 )
 
 labels_dbscan = model_dbscan.fit_predict(X)
